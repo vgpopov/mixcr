@@ -1,0 +1,50 @@
+{
+  "default": {
+    "defaultDownsampling": null,
+    "defaultOnlyProductive": false,
+    "defaultDropOutliers": false,
+    "defaultWeightFunction": "read-count",
+    "relativeDiversity": {
+      "downsampling": null,
+      "onlyProductive": null,
+      "dropOutliers": null,
+      "weightFunction": null
+    },
+    "sharedClonotypes": {
+      "downsampling": null,
+      "onlyProductive": null,
+      "dropOutliers": null,
+      "weightFunction": null
+    },
+    "f1Index": {
+      "downsampling": null,
+      "onlyProductive": null,
+      "dropOutliers": null,
+      "weightFunction": null
+    },
+    "f2Index": {
+      "downsampling": null,
+      "onlyProductive": null,
+      "dropOutliers": null,
+      "weightFunction": null
+    },
+    "jaccardIndex": {
+      "downsampling": null,
+      "onlyProductive": null,
+      "dropOutliers": null,
+      "weightFunction": null
+    },
+    "pearson": {
+      "downsampling": null,
+      "onlyProductive": null,
+      "dropOutliers": null,
+      "weightFunction": null
+    },
+    "pearsonAll": {
+      "downsampling": null,
+      "onlyProductive": null,
+      "dropOutliers": null,
+      "weightFunction": null
+    }
+  }
+}

@@ -1,0 +1,42 @@
+"illumina-human-rna-trb-ampliseq-sr":
+  vendor: "Illumina"
+  label: "Human TCR Beta RNA Ampliseq Short Read"
+  category: non-generic
+  inheritFrom: generic-amplicon
+  pipeline:
+    - align
+    - assemble
+    - exportClones
+  mixins:
+    - type: SetSpecies
+      species: hs
+    - type: MaterialTypeRNA
+    - type: LeftAlignmentBoundaryNoPoint
+      floating: true
+    - type: RightAlignmentBoundaryNoPoint
+      floating: true
+      geneType: J
+    - type: SetClonotypeAssemblingFeatures
+      features: [ "CDR3" ]
+    - type: AddQcChecks
+      args:
+        - type: OverlappedReadsMoreBetter
+          middle: 0.8
+          upper: 0.9
+
+"illumina-human-dna-trb-ampliseq-sr":
+  vendor: "Illumina"
+  label: "Human TCR Beta DNA Ampliseq Short Read"
+  category: non-generic
+  inheritFrom: illumina-human-rna-trb-ampliseq-sr
+  mixins:
+    - type: MaterialTypeDNA
+
+"illumina-human-rna-trb-ampliseq-plus":
+  vendor: "Illumina"
+  label: "Human TCR Beta Ampliseq Plus"
+  category: non-generic
+  inheritFrom: illumina-human-rna-trb-ampliseq-sr
+  mixins:
+    - type: SetClonotypeAssemblingFeatures
+      features: [ "{CDR1Begin:FR4End}" ]

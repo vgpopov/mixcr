@@ -1,0 +1,50 @@
+{
+  "default": {
+    "productiveOnly": false,
+    "singleCell": {
+      "type": "noop"
+    },
+    "topologyBuilder": {
+      "topToVoteOnNDNSize": 5,
+      "multiplierForNDNScore": 2.5,
+      "penaltyForReversedMutations": 10,
+      "countOfNodesToProbe": 3
+    },
+    "steps": [
+      {
+        "name": "BuildingInitialTrees",
+        "predictor": {
+          "commonMutationsCountForClustering": 5,
+          "maxNDNDistanceForClustering": 1.0
+        },
+        "algorithm": {
+          "type": "BronKerboschWithFallback",
+          "limit": 10000000,
+          "fallback": {
+            "type": "SingleLinkage"
+          }
+        }
+      },
+      {
+        "name": "AttachClonesByDistanceChange",
+        "threshold": 0.45,
+        "maxNDNDistance": 1.5
+      },
+      {
+        "name": "CombineTrees",
+        "maxNDNDistanceBetweenRoots": 0.5
+      }
+    ],
+    "cellCombiner": {
+      "minOverlapOfClonesToCombineSecondaryChains": 0.9,
+      "maxCountOfChainsInACell": 4,
+      "filterOutGroupsWithInvalidCellsFromSource": true,
+      "clusterizationOfSecondChain": {
+        "algorithm": {
+          "type": "SingleLinkage"
+        },
+        "maxNDNDistance": 3.0
+      }
+    }
+  }
+}

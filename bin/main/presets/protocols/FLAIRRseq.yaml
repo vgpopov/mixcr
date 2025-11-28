@@ -1,0 +1,42 @@
+"flairr-seq-bcr":
+  vendor: "Public"
+  label: "FLLAIRR-seq"
+  category: non-generic
+  inheritFrom: generic-amplicon-with-umi
+  pipeline:
+    - align
+    - refineTagsAndSort
+    - assemble
+    - exportClones
+  mixins:
+    - type: SetSpecies
+      species: hs
+    - type: SetTagPattern
+      tagPattern: aagcagtggtatcaacgCAGAGt(UMI:NNNNtNNNNtNNNN)tcttggg(R1:*)CTCATGctccgtgatgcatg(SAMPLE:N{16})$ |
+                  aagcagtggtatcaacgCAGAGt(UMI:NNNNtNNNNtNNNN)tcttggg(R1:*)GAATGGaacacgggggagac(SAMPLE:N{16})$
+    - type: SetClonotypeAssemblingFeatures
+      features: [ "VDJRegion" ]
+    - type: LeftAlignmentBoundaryNoPoint
+      floating: false
+    - type: RightAlignmentBoundaryNoPoint
+      floating: true
+      geneType: C
+    - type: SetSplitClonesBy
+      geneType: C
+      value: true
+    - type: MaterialTypeRNA
+  align:
+    inheritFrom: align-long-read
+    overrides:
+      tagUnstranded: true
+      splitBySample: true
+  assemble:
+    inheritFrom: assemble-with-consensus-base
+    overrides:
+      cloneAssemblerParameters:
+        cloneClusteringParameters:
+          clusteringFilter:
+            type: advanced
+            correctionPower: 0.001
+            backgroundSubstitutionRate: 0.001
+            backgroundIndelRate: 0.001

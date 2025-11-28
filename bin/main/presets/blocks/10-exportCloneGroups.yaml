@@ -1,0 +1,46 @@
+exportCloneGroups-single-cell-no-umi-base:
+  abstract: true
+  exportCloneGroups:
+    types: [ ]
+    showSecondaryChains: true
+    fields:
+      - field: "-cellGroup"
+      - field: "-groupReadCount"
+      - field: "-groupUniqueTagCount"
+        args: [ "Cell" ]
+      - field: "-uniqClonesPerChainCount"
+      - field: "-readCount"
+      - field: "-readFraction"
+      - field: "-vHit"
+      - field: "-dHit"
+      - field: "-jHit"
+      - field: "-cHit"
+      - field: "-nFeature"
+        args: [ "CDR3" ]
+      - field: "-aaFeature"
+        args: [ "CDR3" ]
+
+exportCloneGroups-single-cell-with-umi-base:
+  abstract: true
+  exportCloneGroups:
+    types: [ ]
+    showSecondaryChains: true
+    fields:
+      - field: "-cellGroup"
+      - field: "-groupReadCount"
+      - field: "-groupUniqueTagCount"
+        args: [ "Cell" ]
+      - field: "-groupUniqueTagCount"
+        args: [ "Molecule" ]
+      - field: "-uniqClonesPerChainCount"
+      - field: "-readCount"
+      - field: "-uniqueTagCount"
+        args: [ "Molecule" ]
+      - field: "-vHit"
+      - field: "-dHit"
+      - field: "-jHit"
+      - field: "-cHit"
+      - field: "-nFeature"
+        args: [ "CDR3" ]
+      - field: "-aaFeature"
+        args: [ "CDR3" ]
